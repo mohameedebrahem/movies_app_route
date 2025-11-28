@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movies_app/config/constants.dart';
+import 'package:movies_app/modules/home/view/home_screen.dart';
 import 'package:movies_app/modules/profile/view/edit_profile_screen.dart';
 import 'package:movies_app/util/components/custom_button.dart';
 
@@ -100,7 +101,9 @@ class ProfileScreen extends ConsumerWidget {
                         SizedBox(width: 10,),
                         CustomButton(
                           width: screenWidth/4,
-                          text: "Exit", onTap: (){},color: Colors.red,textColor: kWhiteColor,),
+                          text: "Exit", onTap: (){
+                            Navigator.push(context , MaterialPageRoute(builder: (context)=> HomeScreen()));
+                        },color: Colors.red,textColor: kWhiteColor,),
                       ],
                     ),
                   ),

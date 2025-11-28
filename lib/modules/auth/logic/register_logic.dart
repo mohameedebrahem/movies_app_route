@@ -8,20 +8,15 @@ import '../../../config/constants.dart';
 
 class RegisterLogic {
   TextEditingController name = TextEditingController(
-    text: "Mohamed Hamouda"
   );
   TextEditingController email = TextEditingController(
-    text: "mhamouda@gamil.com"
   );
   TextEditingController password = TextEditingController(
-    text: "Mohamed2025@"
   );
   TextEditingController confirmPassword = TextEditingController(
-      text: "Mohamed2025@"
 
   );
   TextEditingController phone = TextEditingController(
-    text: "+201008604884"
   );
 
   void register(BuildContext context) {

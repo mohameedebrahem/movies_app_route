@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movies_app/config/constants.dart';
 import 'package:movies_app/modules/home/logic/home_logic.dart';
+import 'package:movies_app/modules/home/view/movie_details_screen.dart';
 import 'package:movies_app/modules/landing/logic/steps_logic.dart';
 import 'package:movies_app/util/components/bottom_navigation_bar.dart';
 
@@ -52,45 +53,52 @@ class HomeScreen extends ConsumerWidget {
                      child: Column(
                        children: [
                          SizedBox(height: screenHeight / 6),
-                         Container(
-                           width: screenWidth / 2,
-                           height: screenHeight / 3,
-                           decoration: BoxDecoration(
-                             borderRadius: BorderRadius.circular(15),
-                             image: DecorationImage(
-                               image: NetworkImage( logic.movies?[i]['large_cover_image']??"",),
-                               fit: BoxFit.fill,
-                             ),
-                           ),
-                           child: Align(
-                             alignment: Alignment.topLeft,
-                             child: Container(
-                               width: 60,
-                               height: 30,
-                               padding: EdgeInsets.all(5),
-                               margin: EdgeInsets.all(10),
-                               decoration: BoxDecoration(
-                                 color: Colors.black.withValues(alpha: 0.5),
-                                 borderRadius: BorderRadius.circular(10),
+                         InkWell(
+                           onTap: (){
+                             Navigator.push(context, MaterialPageRoute(builder: (context)=>MovieDetailsScreen(
+                               movieId: logic.movies?[i]['id'].toString(),
+                             )));
+                           },
+                           child: Container(
+                             width: screenWidth / 2,
+                             height: screenHeight / 3,
+                             decoration: BoxDecoration(
+                               borderRadius: BorderRadius.circular(15),
+                               image: DecorationImage(
+                                 image: NetworkImage( logic.movies?[i]['large_cover_image']??"",),
+                                 fit: BoxFit.fill,
                                ),
-                               child: Row(
-                                 mainAxisAlignment: MainAxisAlignment.center,
-                                 children: [
-                                   Text(
-                                     logic.movies?[i]['rating'].toString()??"",
-                                     style: TextStyle(
-                                       color: kWhiteColor,
-                                       fontSize: 12,
-                                       fontWeight: FontWeight.bold,
+                             ),
+                             child: Align(
+                               alignment: Alignment.topLeft,
+                               child: Container(
+                                 width: 60,
+                                 height: 30,
+                                 padding: EdgeInsets.all(5),
+                                 margin: EdgeInsets.all(10),
+                                 decoration: BoxDecoration(
+                                   color: Colors.black.withValues(alpha: 0.5),
+                                   borderRadius: BorderRadius.circular(10),
+                                 ),
+                                 child: Row(
+                                   mainAxisAlignment: MainAxisAlignment.center,
+                                   children: [
+                                     Text(
+                                       logic.movies?[i]['rating'].toString()??"",
+                                       style: TextStyle(
+                                         color: kWhiteColor,
+                                         fontSize: 12,
+                                         fontWeight: FontWeight.bold,
+                                       ),
                                      ),
-                                   ),
-                                   SizedBox(width: 5),
-                                   Icon(
-                                     Icons.star,
-                                     color: Colors.orange,
-                                     size: 20,
-                                   ),
-                                 ],
+                                     SizedBox(width: 5),
+                                     Icon(
+                                       Icons.star,
+                                       color: Colors.orange,
+                                       size: 20,
+                                     ),
+                                   ],
+                                 ),
                                ),
                              ),
                            ),
@@ -165,53 +173,60 @@ class HomeScreen extends ConsumerWidget {
                                     scrollDirection: Axis.horizontal,
                                     itemCount: logic.movies?.length,
                                     itemBuilder: (context, index) {
-                                      return Container(
-                                        margin: EdgeInsets.all(10),
-                                        width: screenWidth / 2.5,
-                                        height: screenHeight / 2.5,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(15),
-                                          image: DecorationImage(
-                                            image: NetworkImage(
-                                              logic.movies?[index]['large_cover_image']??"",
+                                      return InkWell(
+                                        onTap: (){
+                                          Navigator.push(context, MaterialPageRoute(builder: (context)=>MovieDetailsScreen(
+                                            movieId: logic.movies?[index]['id'].toString(),
+                                          )));
+                                        },
+                                        child: Container(
+                                          margin: EdgeInsets.all(10),
+                                          width: screenWidth / 2.5,
+                                          height: screenHeight / 2.5,
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(15),
+                                            image: DecorationImage(
+                                              image: NetworkImage(
+                                                logic.movies?[index]['large_cover_image']??"",
+                                              ),
+                                              fit: BoxFit.cover,
                                             ),
-                                            fit: BoxFit.cover,
                                           ),
-                                        ),
-                                        child: Align(
-                                          alignment: Alignment.topLeft,
-                                          child: Container(
-                                            width: 60,
-                                            height: 30,
-                                            padding: EdgeInsets.all(5),
-                                            margin: EdgeInsets.all(10),
-                                            decoration: BoxDecoration(
-                                              color: Colors.black.withValues(
-                                                alpha: 0.5,
+                                          child: Align(
+                                            alignment: Alignment.topLeft,
+                                            child: Container(
+                                              width: 60,
+                                              height: 30,
+                                              padding: EdgeInsets.all(5),
+                                              margin: EdgeInsets.all(10),
+                                              decoration: BoxDecoration(
+                                                color: Colors.black.withValues(
+                                                  alpha: 0.5,
+                                                ),
+                                                borderRadius: BorderRadius.circular(
+                                                  10,
+                                                ),
                                               ),
-                                              borderRadius: BorderRadius.circular(
-                                                10,
-                                              ),
-                                            ),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                Text(
-                                                  logic.movies?[index]['rating'].toString()??"",
-                                                  style: TextStyle(
-                                                    color: kWhiteColor,
-                                                    fontSize: 12,
-                                                    fontWeight: FontWeight.bold,
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: [
+                                                  Text(
+                                                    logic.movies?[index]['rating'].toString()??"",
+                                                    style: TextStyle(
+                                                      color: kWhiteColor,
+                                                      fontSize: 12,
+                                                      fontWeight: FontWeight.bold,
+                                                    ),
                                                   ),
-                                                ),
-                                                SizedBox(width: 5),
-                                                Icon(
-                                                  Icons.star,
-                                                  color: Colors.orange,
-                                                  size: 20,
-                                                ),
-                                              ],
+                                                  SizedBox(width: 5),
+                                                  Icon(
+                                                    Icons.star,
+                                                    color: Colors.orange,
+                                                    size: 20,
+                                                  ),
+                                                ],
+                                              ),
                                             ),
                                           ),
                                         ),

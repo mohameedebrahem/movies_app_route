@@ -37,7 +37,7 @@ class RegisterScreen extends StatelessWidget {
             CustomTextField(
               width: screenWidth / 1.2,
               controller: registerLogic.name,
-              icon: Icon(Icons.email, color: kWhiteColor),
+              icon: Icon(Icons.person, color: kWhiteColor),
               hint: "Name",
             ),
             SizedBox(height: 20),
@@ -51,7 +51,7 @@ class RegisterScreen extends StatelessWidget {
             CustomTextField(
               width: screenWidth / 1.2,
               controller: registerLogic.password,
-              icon: Icon(Icons.email, color: kWhiteColor),
+              icon: Icon(Icons.lock, color: kWhiteColor),
               hint: "Password",
               secure: true,
             ),
@@ -59,7 +59,7 @@ class RegisterScreen extends StatelessWidget {
             CustomTextField(
               width: screenWidth / 1.2,
               controller: registerLogic.confirmPassword,
-              icon: Icon(Icons.email, color: kWhiteColor),
+              icon: Icon(Icons.lock, color: kWhiteColor),
               hint: "Confirm Password",
               secure: true,
             ),
@@ -67,7 +67,7 @@ class RegisterScreen extends StatelessWidget {
             CustomTextField(
               width: screenWidth / 1.2,
               controller: registerLogic.phone,
-              icon: Icon(Icons.email, color: kWhiteColor),
+              icon: Icon(Icons.phone, color: kWhiteColor),
               hint: "Phone Number",
             ),
             SizedBox(height: 20),

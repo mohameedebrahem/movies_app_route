@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:movies_app/config/constants.dart';
 import 'package:movies_app/modules/auth/logic/login_logic.dart';
 import 'package:movies_app/modules/auth/view/forget_password_screen.dart';
@@ -26,13 +27,26 @@ class LoginScreen extends StatelessWidget {
                 hint: "Email",
               ),
               SizedBox(height: 20),
-              CustomTextField(
-                width: screenWidth / 1.2,
-                controller: logic.password,
-                icon: Icon(Icons.lock, color: kWhiteColor),
-                hint: "Password",
-                secure: true,
-                action: Icon(Icons.remove_red_eye, color: kWhiteColor),
+              Consumer(
+                builder: (context, ref, child) {
+                  final show = ref.watch(logic.showPasswordProvider);
+                  return CustomTextField(
+                    width: screenWidth / 1.2,
+                    controller: logic.password,
+                    icon: Icon(Icons.lock, color: kWhiteColor),
+                    hint: "Password",
+                    secure: show,
+                    action: InkWell(
+                      onTap: (){
+                        ref.read(logic.showPasswordProvider.notifier).state = !show;
+                      },
+                      child: Icon(
+                        show ? Icons.remove_red_eye : Icons.password,
+                        color: kWhiteColor,
+                      ),
+                    ),
+                  );
+                },
               ),
               SizedBox(height: 10),
               Align(

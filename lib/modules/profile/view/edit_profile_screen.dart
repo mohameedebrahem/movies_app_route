@@ -19,7 +19,11 @@ class EditProfileScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Icon(Icons.arrow_back_rounded, color: kPrimaryColor),
+                  InkWell(
+                    onTap: (){
+                      Navigator.pop(context);
+                    },
+                      child: Icon(Icons.arrow_back_rounded, color: kPrimaryColor)),
                   Text(
                     "Pick Avatar",
                     style: TextStyle(color: kPrimaryColor, fontSize: 16,fontWeight: FontWeight.bold),
